@@ -4,6 +4,7 @@
             @php
                 // Get the category from the query string
                 $currentCategory = urldecode(request()->query('category', ''));
+
             @endphp
             <a href="{{ route('products.index', ['category' => $category->slug]) }}"
                class="category-btn px-4 py-1.5 text-xs uppercase tracking-wider whitespace-nowrap transition-all duration-200 rounded-full  font-medium relative group

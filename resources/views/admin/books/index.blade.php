@@ -12,7 +12,7 @@
         <thead class="bg-gray-100">
         <tr>
             <th class="p-3 text-left">Title</th>
-            <th class="p-3">Price</th>
+            <th class="p-3 text-right">Price</th>
             <th class="p-3">Stock</th>
             <th class="p-3">Actions</th>
         </tr>

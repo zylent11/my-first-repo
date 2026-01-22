@@ -2,7 +2,7 @@
 <x-layouts.app title="Home">
     <x-navbar />
 
-    <x-category-nav :categories="$categories" />
+    <x-category-nav-home :categories="$categories" />
 
     <x-hero />
 

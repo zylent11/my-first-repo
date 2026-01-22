@@ -17,6 +17,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/products', [ProductsController::class, 'index'])
     ->name('products.index');
 
+Route::get('/products/{book}', [ProductsController::class, 'show'])
+    ->name('products.show');
+
+// this below is when it have javascript for not loading the page when requesting category
 Route::get('/products/filter', [ProductsController::class, 'filter'])
     ->name('products.filter');
 

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Book extends Model
 {
@@ -16,6 +17,7 @@ class Book extends Model
     protected $category_id;
     protected $fillable = [
         'title',
+        'slug',
         'description',
         'price',
         'stock',
@@ -36,4 +38,25 @@ class Book extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+
+//    Generate the slug automatically
+    protected static function booted(): void
+    {
+        static::creating(function ($book) {
+            $book->slug = Str::slug($book->title);
+        });
+
+        static::updating(function ($book) {
+            if ($book->isDirty('title')) {
+                $book->slug = Str::slug($book->title);
+            }
+        });
+
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
 }

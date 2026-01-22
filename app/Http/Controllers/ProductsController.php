@@ -20,6 +20,7 @@ class ProductsController extends Controller
 
         // Step 5: Filter books if a category slug exists
         if ($slug) {
+
             // Get the category by slug
             $category = Category::where('slug', $slug)->first();
 
@@ -35,6 +36,14 @@ class ProductsController extends Controller
         // Step 7: Pass data to the Blade view
         return view('products.product', compact('categories', 'books'));
     }
+
+    public function show(Book $book)
+    {
+        $categories = Category::all();  // You want all categories to show in the navigation.
+
+        return view('products.book-description', compact('categories','book'));
+    }
+
 
     public function filter(Request $request)
     {

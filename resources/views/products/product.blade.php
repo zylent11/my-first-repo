@@ -8,7 +8,7 @@
 
                 @foreach($books as $book)
                         <div class="group bg-card rounded-lg overflow-hidden border border-border hover:border-primary/30 hover:shadow-lg hover:scale-[1.02] transition-all duration-300 flex flex-col relative h-full">
-                            <a href="#" class="block">
+                            <a href="{{ route('products.show', $book) }}" class="block">
                                 <div class="aspect-[3/4] overflow-hidden bg-muted relative ">
                                     <img src="" class="w-full h-full object-cover  group-hover:scale-105 transition-transform duration-500">
                                 </div>
